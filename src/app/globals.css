@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette #254 — navy → blue → cyan → mint */
+  --color-porcelain: #f5fafc;
+  --color-linen: #e8f4f8;
+  --color-ink: #0c4e8c;
+  --color-pine: #0c81e4;
+  --color-pine-light: #11c4d4;
+  --color-gold: #11c4d4;
+  --color-gold-light: #4fe7af;
+  --color-rose: #a8e8d8;
+  --color-line: #c5dde8;
+  --color-mist: #f0f8fb;
+  --color-sky: #0c81e4;
+  --color-cyan: #11c4d4;
+  --color-mint: #4fe7af;
+  --color-navy: #0c4e8c;
+
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 18px 50px -28px rgba(12, 78, 140, 0.28);
+  --shadow-lift: 0 28px 60px -30px rgba(12, 129, 228, 0.35);
+}
+
+@theme inline {
+  --color-porcelain: var(--color-porcelain);
+  --color-linen: var(--color-linen);
+  --color-ink: var(--color-ink);
+  --color-pine: var(--color-pine);
+  --color-pine-light: var(--color-pine-light);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-line: var(--color-line);
+  --color-rose: var(--color-rose);
+  --color-mist: var(--color-mist);
+  --color-sky: var(--color-sky);
+  --color-cyan: var(--color-cyan);
+  --color-mint: var(--color-mint);
+  --color-navy: var(--color-navy);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(79, 231, 175, 0.14), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(17, 196, 212, 0.12), transparent 50%),
+    radial-gradient(800px 400px at 50% 100%, rgba(12, 129, 228, 0.06), transparent 45%),
+    var(--color-porcelain);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: rgba(79, 231, 175, 0.45);
+  color: var(--color-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* —— Soft motion —— */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(2.5deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2.5deg);
+  }
+}
+
+@keyframes soft-float-sm {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  40% {
+    transform: translate(18px, -14px) scale(1.06);
+  }
+  70% {
+    transform: translate(-12px, 10px) scale(0.96);
+  }
+}
+
+@keyframes draw-arc {
+  from {
+    stroke-dashoffset: 900;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tooth-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes menu-slide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(12, 129, 228, 0.35);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(12, 129, 228, 0);
+  }
+}
+
+.anim-fade-up {
+  animation: fade-up 0.85s var(--ease-soft) both;
+}
+
+.anim-fade-in {
+  animation: fade-in 0.9s var(--ease-soft) both;
+}
+
+.anim-delay-1 {
+  animation-delay: 0.1s;
+}
+.anim-delay-2 {
+  animation-delay: 0.2s;
+}
+.anim-delay-3 {
+  animation-delay: 0.35s;
+}
+.anim-delay-4 {
+  animation-delay: 0.5s;
+}
+.anim-delay-5 {
+  animation-delay: 0.65s;
+}
+
+.anim-float {
+  animation: soft-float 5.5s ease-in-out infinite;
+}
+
+.anim-float-sm {
+  animation: soft-float-sm 4.5s ease-in-out infinite;
+}
+
+.anim-blob {
+  animation: blob-drift 14s ease-in-out infinite;
+}
+
+.anim-menu {
+  animation: menu-slide 0.35s var(--ease-soft) both;
+}
+
+.anim-pulse-soft {
+  animation: pulse-soft 2.8s ease-out infinite;
+}
+
+.hero-wash {
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(79, 231, 175, 0.18), transparent 60%),
+    radial-gradient(ellipse 70% 50% at 20% 80%, rgba(17, 196, 212, 0.16), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(12, 129, 228, 0.12), transparent 50%);
+}
+
+.cta-gradient {
+  background: linear-gradient(
+    120deg,
+    var(--color-navy) 0%,
+    #0a6bb8 40%,
+    var(--color-sky) 70%,
+    var(--color-cyan) 100%
+  );
+  background-size: 180% 180%;
+  animation: shimmer 10s ease infinite;
+}
+
+.btn-soft {
+  transition:
+    transform 0.35s var(--ease-soft),
+    box-shadow 0.35s var(--ease-soft),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+.btn-soft:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+.btn-soft:active {
+  transform: translateY(0);
+}
+
+.card-soft {
+  transition:
+    transform 0.4s var(--ease-soft),
+    box-shadow 0.4s var(--ease-soft),
+    border-color 0.35s ease,
+    background-color 0.35s ease;
+}
+.card-soft:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+  border-color: rgba(12, 129, 228, 0.28);
+}
+
+.smile-arc-path {
+  stroke-dasharray: 900;
+  animation: draw-arc 1.8s var(--ease-soft) 0.2s both;
+}
+
+.smile-tooth {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: tooth-pop 0.55s var(--ease-soft) both;
+}
+
+@media (max-width: 640px) {
+  .anim-float {
+    animation: soft-float-sm 5s ease-in-out infinite;
+  }
+}
