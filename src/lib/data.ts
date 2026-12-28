@@ -5,83 +5,164 @@ export const clinic = {
   phone: "07 68 24 97 25",
   phoneHref: "tel:+212768249725",
   whatsapp: "https://wa.me/212768249725",
-  email: "contact@drlahrach.ma",
-  address: "244, Bd Brahim Roudani, 5ème étage",
-  city: "Casablanca, Maroc",
+  /** Laisser null tant que l'adresse e-mail du cabinet n'est pas confirmée. */
+  email: null as string | null,
+  address: "Imm. N° 21-22, Apt. N° 2, El Hofra, Rue El Hansali",
+  city: "Settat",
+  country: "Maroc",
+  geo: { lat: 32.9982354, lng: -7.6190752 },
   hours: [
-    { days: "Lundi – Vendredi", time: "09h00 – 19h00" },
-    { days: "Samedi", time: "09h00 – 14h00" },
+    { days: "Lundi – Vendredi", time: "09h00 – 16h30" },
+    { days: "Samedi – Dimanche", time: "Fermé" },
   ],
   mapEmbed:
-    "https://maps.google.com/maps?q=244%2C%20brahim%20roudani%20Casablanca&t=m&z=15&output=embed&iwloc=near",
-  instagram: "https://www.instagram.com/smile.house.casablanca/",
-  reviewScore: "EXCELLENT",
-  reviewCount: 91,
+    "https://maps.google.com/maps?q=Centre%20dentaire%20dr%20omaima%20lahrach%2C%20Settat&hl=fr&z=17&output=embed",
+  directions:
+    "https://www.google.com/maps/dir/?api=1&destination=Centre%20dentaire%20dr%20omaima%20lahrach&destination_place_id=ChIJ_cRHAAAFpg0RyYrOyTZkaRw",
+  instagram: "https://www.instagram.com/centre_dentaire_lahrach_omaima/",
 };
 
-export const testimonials = [
+/** Créneaux proposés dans le formulaire (0 = dimanche … 6 = samedi, minutes depuis minuit). */
+export const schedule = {
+  days: [1, 2, 3, 4, 5],
+  open: 9 * 60,
+  close: 16 * 60 + 30,
+};
+
+/** Photos réelles du cabinet et vidéo publiée sur son Instagram. */
+export const media = {
+  docteure: "/images/docteure.webp",
+  instruments: "/images/instruments.webp",
+  reel: "https://www.instagram.com/reel/DhYGmcJNA38/",
+};
+
+/** Consultation esthétique gratuite, à distance. */
+export const visio = {
+  minutes: 15,
+  /** 0 = dimanche, 1 = lundi … 6 = samedi */
+  days: [1, 5],
+  daysLabel: "lundi et vendredi",
+};
+
+/**
+ * Médecin qui réalise les injections (nom, spécialité, n° d'inscription à l'Ordre).
+ * À renseigner avant la mise en ligne : s'affiche sur les pages Esthétique.
+ */
+export const injector: string | null = null;
+
+/** Fiche Google Maps du cabinet : source unique des avis affichés. */
+export const googleReviews = {
+  url: "https://www.google.com/maps/search/?api=1&query=Centre%20dentaire%20dr%20omaima%20lahrach&query_place_id=ChIJ_cRHAAAFpg0RyYrOyTZkaRw",
+  rating: "5,0",
+  count: 48,
+  checkedOn: "décembre 2026",
+};
+
+export type Review = { name: string; date: string; text: string };
+
+/** Avis recopiés mot pour mot depuis Google Maps, avec le prénom de l'auteur. */
+export const reviews: Review[] = [
   {
-    name: "Sara B.",
-    date: "2025-11-12",
-    text: "Le Dr. Omaima Lahrach est exceptionnelle ! Son professionnalisme et son empathie sont rassurants. Elle prend le temps d'écouter et d'expliquer chaque étape. Je me sens entre de bonnes mains.",
+    name: "Nora T.",
+    date: "Décembre 2026",
+    text: "Une excellente dentiste, très professionnelle et à l’écoute de ses patients. Elle prend le temps de bien expliquer chaque étape avec beaucoup de patience et de gentillesse. Son accueil est chaleureux, son travail est soigné et de grande qualité. On se sent vraiment en confiance entre ses mains. Je la recommande vivement et la remercie pour son excellent travail !",
   },
   {
-    name: "Youssef K.",
-    date: "2025-10-31",
-    text: "Cabinet moderne, accueil chaleureux et soins très soignés. Le blanchiment a transformé mon sourire. Je recommande vivement.",
+    name: "Abir K.",
+    date: "Été 2026",
+    text: "Une dentiste formidable, Très professionnelle, douce et à l’écoute, elle sait mettre à l'aise dès les premières minutes.. Allez-y en toute confiance ❤️",
   },
   {
-    name: "Nadia L.",
-    date: "2025-09-18",
-    text: "J'avais peur du dentiste depuis des années. Ici, tout est doux, clair et rassurant. Merci pour cette expérience vraiment différente.",
+    name: "Maryeme M.",
+    date: "Été 2026",
+    text: "Je recommande vivement ce centre dentaire. L’équipe est très professionnelle, accueillante et bienveillante. Les soins sont de grande qualité et le personnel est toujours à l’écoute. L’accueil et la prise en charge sont excellents. Je suis très satisfaite de mon expérience et je recommande ce centre sans hésitation.",
   },
   {
-    name: "Amine R.",
-    date: "2025-08-05",
-    text: "Implant réalisé avec une précision remarquable. Suivi post-opératoire impeccable. Une équipe de confiance à Casablanca.",
+    name: "Hajar B.",
+    date: "Septembre 2026",
+    text: "Merci beaucoup Docteur pour votre excellent travail, votre professionnalisme et votre bienveillance. Je suis très satisfaite de votre prise en charge. Je vous recommande vivement",
+  },
+  {
+    name: "Hamza S.",
+    date: "Été 2026",
+    text: "Je tiens à remercier chaleureusement le Centre Dentaire Dr Oumaima Lahrach à Settat pour son excellent accueil, son professionnalisme et la qualité des soins. Toute l’équipe est bienveillante, à l’écoute et met les patients en confiance. Merci pour votre gentillesse et votre sérieux. Je recommande ce centre dentaire sans hésitation.",
   },
 ];
 
-export const whyUs = [
-  {
-    title: "Expertise médicale",
-    description: "Des soins dentaires de qualité, de la prévention à l'esthétique.",
-  },
-  {
-    title: "Approche personnalisée",
-    description: "Chaque traitement est adapté à vos besoins et à votre rythme.",
-  },
-  {
-    title: "Confidentialité",
-    description: "Votre confort et votre vie privée sont notre priorité.",
-  },
-  {
-    title: "Accès facile",
-    description: "Cabinet équipé, au cœur de Casablanca, avec RDV rapides.",
-  },
-];
+export type BeforeAfter = { title: string; before: string; after: string };
 
-export const stats = [
-  { value: 12, suffix: "+", label: "Ans d'expérience" },
-  { value: 2500, suffix: "+", label: "Patients accompagnés" },
-  { value: 9, suffix: "", label: "Spécialités dentaires" },
-  { value: 98, suffix: "%", label: "Patients satisfaits" },
+/**
+ * Photos avant / après, avec l'accord écrit des patients.
+ * La section reste masquée tant que la liste est vide.
+ */
+export const beforeAfter: Record<Category, BeforeAfter[]> = {
+  dentaire: [],
+  esthetique: [],
+};
+
+export type Category = "dentaire" | "esthetique";
+
+export const categories: Record<
+  Category,
+  { label: string; title: string; intro: string; image: string }
+> = {
+  dentaire: {
+    label: "Dentaire",
+    title: "Soigner, réparer, prévenir",
+    intro:
+      "Du contrôle annuel à l'implant, en passant par le blanchiment et les facettes.",
+    image: "/images/implants.webp",
+  },
+  esthetique: {
+    label: "Esthétique",
+    title: "Soins esthétiques du visage",
+    intro:
+      "Botox, filler et skinbooster : ce que fait chaque injection, comment elle se déroule et ce qu'il faut savoir avant.",
+    image: "/images/esthetique.webp",
+  },
+};
+
+/** Services pratiques du cabinet (page d'accueil). */
+export const practical = [
+  {
+    title: "Urgences dentaires",
+    description: "Une douleur, une dent cassée : consultation possible le jour même.",
+  },
+  {
+    title: "Première consultation esthétique en visio",
+    description: `${visio.minutes} minutes gratuites en appel vidéo WhatsApp, le ${visio.daysLabel}.`,
+  },
+  {
+    title: "Devis avant chaque traitement",
+    description: "Le coût et les étapes vous sont expliqués avant de commencer.",
+  },
+  {
+    title: "Imagerie numérique sur place",
+    description: "Le diagnostic se fait au cabinet, dès le premier examen.",
+  },
 ];
 
 export type Service = {
   slug: string;
+  image: string;
+  imageAlt: string;
   name: string;
-  fdi: string;
   short: string;
   description: string;
   points: string[];
+  /** Déroulement du soin, étape par étape. */
+  steps: string[];
+  /** Précautions et effets possibles (injections). */
+  precautions?: string[];
+  category: Category;
 };
 
 export const services: Service[] = [
   {
     slug: "traitement-des-caries",
+    image: "/images/caries.webp",
+    imageAlt: "Dentiste examinant des images 3D de dents",
     name: "Traitement des caries",
-    fdi: "36",
     short:
       "Détection précoce et soin des caries pour stopper leur évolution et préserver la dent naturelle.",
     description:
@@ -92,11 +173,19 @@ export const services: Service[] = [
       "Anesthésie moderne pour un soin confortable",
       "Conseils de prévention personnalisés",
     ],
+    steps: [
+      "Examen et radio pour mesurer l'étendue de la carie",
+      "Anesthésie locale, puis retrait de la partie abîmée",
+      "Reconstitution de la dent en composite, dans sa teinte",
+      "Réglage de la morsure et polissage",
+    ],
+    category: "dentaire",
   },
   {
     slug: "detartrage-et-prevention",
+    image: "/images/detartrage.webp",
+    imageAlt: "Examen des dents avec un miroir et un instrument de détartrage",
     name: "Détartrage et prévention bucco-dentaire",
-    fdi: "11–48",
     short:
       "Un contrôle régulier et un détartrage professionnel pour garder gencives et dents en bonne santé.",
     description:
@@ -107,11 +196,19 @@ export const services: Service[] = [
       "Bilan bucco-dentaire annuel recommandé",
       "Conseils d'hygiène adaptés à chaque patient",
     ],
+    steps: [
+      "Contrôle des dents et des gencives",
+      "Retrait du tartre aux ultrasons",
+      "Polissage des surfaces",
+      "Conseils de brossage et date du prochain contrôle",
+    ],
+    category: "dentaire",
   },
   {
     slug: "blanchiment-dentaire",
+    image: "/images/blanchiment.webp",
+    imageAlt: "Sourire aux dents blanches",
     name: "Blanchiment dentaire",
-    fdi: "21",
     short:
       "Un sourire visiblement plus lumineux, en cabinet, avec un protocole sûr pour l'émail.",
     description:
@@ -122,11 +219,19 @@ export const services: Service[] = [
       "Gel adapté à la sensibilité dentaire",
       "Recommandations pour préserver le résultat",
     ],
+    steps: [
+      "Examen préalable : dents et gencives doivent être saines",
+      "Relevé de la teinte de départ et protection des gencives",
+      "Application du gel par le dentiste",
+      "Comparaison des teintes et consignes pour les jours suivants",
+    ],
+    category: "dentaire",
   },
   {
     slug: "facettes-dentaires",
+    image: "/images/facettes.webp",
+    imageAlt: "Gros plan d'un sourire aux dents régulières",
     name: "Facettes dentaires",
-    fdi: "11",
     short:
       "De fines pellicules en céramique pour corriger la forme, la teinte ou l'alignement du sourire.",
     description:
@@ -137,11 +242,19 @@ export const services: Service[] = [
       "Simulation du résultat avant traitement",
       "Solution durable pour un sourire harmonieux",
     ],
+    steps: [
+      "Échange sur le résultat souhaité et photos du sourire",
+      "Simulation de la forme et de la teinte",
+      "Préparation des dents et empreinte",
+      "Essayage, puis collage des facettes",
+    ],
+    category: "dentaire",
   },
   {
     slug: "implants-dentaires",
-    name: "Implants dentaires",
-    fdi: "46",
+    image: "/images/implants.webp",
+    imageAlt: "Modèle montrant un implant dentaire dans la gencive",
+    name: "Implantologie",
     short:
       "Remplacer une dent manquante par une racine artificielle en titane, pour une mastication naturelle.",
     description:
@@ -152,26 +265,65 @@ export const services: Service[] = [
       "Couronne définitive de teinte naturelle",
       "Suivi post-opératoire personnalisé",
     ],
+    steps: [
+      "Bilan et imagerie pour vérifier le volume d'os",
+      "Pose de l'implant sous anesthésie locale",
+      "Cicatrisation, le plus souvent quelques mois",
+      "Pose de la couronne sur l'implant",
+    ],
+    category: "dentaire",
+  },
+  {
+    slug: "couronnes-dentaires",
+    image: "/images/couronnes.webp",
+    imageAlt: "Couronnes posées sur un moulage en plâtre",
+    name: "Couronnes dentaires",
+    short:
+      "Recouvrir une dent fragilisée pour lui rendre sa solidité, sa forme et sa teinte.",
+    description:
+      "Quand une dent est trop abîmée pour un simple composite — grosse carie, fracture, dent dévitalisée — la couronne la recouvre entièrement et la protège. Elle est fabriquée sur mesure, dans la teinte des dents voisines.",
+    points: [
+      "Protection des dents fragilisées ou dévitalisées",
+      "Fabrication sur mesure",
+      "Teinte accordée aux dents voisines",
+      "Pose sur dent naturelle ou sur implant",
+    ],
+    steps: [
+      "Examen de la dent et de sa racine",
+      "Préparation de la dent et empreinte",
+      "Couronne provisoire pendant la fabrication",
+      "Essayage, réglage et pose définitive",
+    ],
+    category: "dentaire",
   },
   {
     slug: "protheses-dentaires",
+    image: "/images/protheses.webp",
+    imageAlt: "Modèle de mâchoire complète",
     name: "Prothèses dentaires",
-    fdi: "16",
     short:
-      "Des solutions fixes ou amovibles pour restaurer une dentition complète et fonctionnelle.",
+      "Des bridges ou des prothèses amovibles pour remplacer une ou plusieurs dents.",
     description:
-      "Qu'il s'agisse d'une couronne, d'un bridge ou d'une prothèse amovible, chaque solution est conçue sur-mesure pour restaurer la fonction masticatoire et l'esthétique du sourire, avec un confort adapté à chaque patient.",
+      "Qu'il s'agisse d'un bridge ou d'une prothèse amovible, chaque solution est conçue sur-mesure pour restaurer la fonction masticatoire et l'esthétique du sourire, avec un confort adapté à chaque patient.",
     points: [
-      "Prothèses fixes : couronnes et bridges",
+      "Prothèses fixes : bridges",
       "Prothèses amovibles partielles ou complètes",
       "Empreintes numériques haute précision",
       "Ajustements pour un confort optimal",
     ],
+    steps: [
+      "Examen et choix entre solution fixe et amovible",
+      "Prise d'empreinte",
+      "Essayage et ajustements",
+      "Pose et contrôle du confort",
+    ],
+    category: "dentaire",
   },
   {
     slug: "orthodontie",
-    name: "Orthodontie",
-    fdi: "13–23",
+    image: "/images/orthodontie.webp",
+    imageAlt: "Modèle de mâchoire avec des bagues métalliques",
+    name: "Orthodontie (bagues)",
     short:
       "Corriger l'alignement des dents et des mâchoires avec des appareils adaptés à chaque âge.",
     description:
@@ -182,11 +334,19 @@ export const services: Service[] = [
       "Suivi régulier de l'évolution du traitement",
       "Prise en charge dès l'enfance ou à l'âge adulte",
     ],
+    steps: [
+      "Bilan : photos, radios et empreintes",
+      "Plan de traitement, durée estimée et devis",
+      "Pose des bagues ou de l'appareil",
+      "Contrôles réguliers, puis contention pour garder le résultat",
+    ],
+    category: "dentaire",
   },
   {
     slug: "invisalign",
+    image: "/images/invisalign.webp",
+    imageAlt: "Personne plaçant une gouttière transparente",
     name: "Invisalign",
-    fdi: "23",
     short:
       "Aligner les dents avec des gouttières transparentes amovibles, quasiment invisibles au quotidien.",
     description:
@@ -197,11 +357,19 @@ export const services: Service[] = [
       "Simulation numérique du résultat final",
       "Contrôles réguliers de la progression",
     ],
+    steps: [
+      "Bilan et empreinte numérique",
+      "Simulation du déplacement des dents",
+      "Port des gouttières, changées régulièrement",
+      "Contrôles au cabinet, puis contention",
+    ],
+    category: "dentaire",
   },
   {
     slug: "pedodontie",
+    image: "/images/pedodontie.webp",
+    imageAlt: "Brosses à dents colorées",
     name: "Pédodontie",
-    fdi: "55",
     short:
       "Des soins dentaires adaptés aux enfants, dans un climat rassurant et pédagogique.",
     description:
@@ -212,8 +380,105 @@ export const services: Service[] = [
       "Soins des dents de lait",
       "Sensibilisation à l'hygiène bucco-dentaire",
     ],
+    steps: [
+      "Première visite de découverte, sans précipitation",
+      "Examen des dents de lait et de la croissance",
+      "Soin adapté à l'âge de l'enfant, si nécessaire",
+      "Conseils de brossage et d'alimentation pour les parents",
+    ],
+    category: "dentaire",
+  },
+  {
+    slug: "botox",
+    image: "/images/botox.webp",
+    imageAlt: "Injection au niveau du front",
+    name: "Botox",
+    short:
+      "Détendre certains muscles du visage pour atténuer les rides d'expression.",
+    description:
+      "La toxine botulique est un médicament injecté en très petites doses dans des muscles précis du visage. Le muscle se contracte moins et la ride qu'il creuse s'atténue : front, ride du lion entre les sourcils, pattes d'oie. L'effet s'installe en quelques jours et reste temporaire, en général de trois à six mois.",
+    points: [
+      "Front, ride du lion, pattes d'oie",
+      "Séance courte, sans hospitalisation",
+      "Effet progressif sur quelques jours",
+      "Résultat temporaire, trois à six mois en général",
+    ],
+    steps: [
+      "Consultation : antécédents, traitements en cours, attentes",
+      "Repérage des muscles et des points d'injection",
+      "Injections avec une aiguille très fine",
+      "Consignes pour les heures suivantes, puis contrôle si besoin",
+    ],
+    precautions: [
+      "Déconseillé pendant la grossesse et l'allaitement",
+      "Signalez toute maladie neuromusculaire, allergie ou prise d'anticoagulants",
+      "Effets possibles : petits bleus, maux de tête, paupière qui tombe temporairement",
+      "Appelez les urgences en cas de difficulté à avaler, à parler ou à respirer",
+    ],
+    category: "esthetique",
+  },
+  {
+    slug: "filler-acide-hyaluronique",
+    image: "/images/filler.webp",
+    imageAlt: "Injection au niveau des lèvres",
+    name: "Filler (acide hyaluronique)",
+    short:
+      "Redonner du volume ou combler un creux\u00a0: lèvres, sillons, pommettes, menton.",
+    description:
+      "Le filler est un gel d'acide hyaluronique injecté sous la peau pour combler un pli ou restaurer un volume. Le résultat se voit rapidement, puis s'affine quand le gonflement des premiers jours disparaît. Le produit se résorbe avec le temps, en six à dix-huit mois selon la zone et le gel utilisé.",
+    points: [
+      "Lèvres, sillons, pommettes, menton",
+      "Gel résorbable d'acide hyaluronique",
+      "Quantité décidée avec vous, zone par zone",
+      "Résultat temporaire, six à dix-huit mois en général",
+    ],
+    steps: [
+      "Consultation et analyse des volumes du visage",
+      "Choix du gel, des zones et de la quantité, avec devis",
+      "Désinfection, anesthésie locale si besoin, puis injection",
+      "Consignes de suivi et contrôle du résultat",
+    ],
+    precautions: [
+      "Déconseillé pendant la grossesse et l'allaitement, ou en cas d'infection de la peau",
+      "Signalez vos allergies, une maladie auto-immune et les produits déjà injectés",
+      "Effets fréquents : rougeur, gonflement et bleus pendant quelques jours",
+      "Appelez en urgence si la peau blanchit, si la douleur est forte ou si la vue se trouble",
+    ],
+    category: "esthetique",
+  },
+  {
+    slug: "skinbooster",
+    image: "/images/skinbooster.webp",
+    imageAlt: "Gels transparents sur fond beige",
+    name: "Skinbooster",
+    short:
+      "Hydrater la peau en profondeur pour améliorer son éclat et sa souplesse, sans changer les volumes.",
+    description:
+      "Le skinbooster est un acide hyaluronique très fluide, réparti en micro-injections dans la peau du visage, du cou ou des mains. Contrairement au filler, il ne cherche pas à donner du volume : il améliore l'hydratation et la texture de la peau. Le résultat est progressif et demande souvent plusieurs séances.",
+    points: [
+      "Visage, cou, décolleté, mains",
+      "Hydratation et texture de la peau",
+      "Pas de modification des volumes",
+      "Souvent plusieurs séances, espacées de quelques semaines",
+    ],
+    steps: [
+      "Consultation et examen de la peau",
+      "Crème anesthésiante si besoin",
+      "Micro-injections réparties sur la zone",
+      "Consignes de soin et programmation de la séance suivante",
+    ],
+    precautions: [
+      "Déconseillé pendant la grossesse et l'allaitement, ou en cas d'infection de la peau",
+      "Signalez vos allergies et vos traitements, surtout les anticoagulants",
+      "Effets fréquents : petites papules, rougeurs et bleus pendant quelques jours",
+      "Appelez en urgence si la peau blanchit, si la douleur est forte ou si la vue se trouble",
+    ],
+    category: "esthetique",
   },
 ];
+
+export const servicesBy = (category: Category) =>
+  services.filter((s) => s.category === category);
 
 export const values = [
   {

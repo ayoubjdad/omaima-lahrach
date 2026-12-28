@@ -7,20 +7,62 @@ import "@fontsource/inter/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
+import { clinic, googleReviews } from "@/lib/data";
+import { siteUrl } from "@/lib/site";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
 
+const title = "Dr. Omaima Lahrach, centre dentaire et esthétique à Settat";
+const description =
+  "Centre dentaire et d'esthétique à Settat : soins, implants, orthodontie, blanchiment, facettes, botox, filler et skinbooster. Rendez-vous en ligne ou au 07 68 24 97 25.";
+
 export const metadata: Metadata = {
-  title: "Centre Dentaire & d'esthétique — Dr. Omaima Lahrach | Casablanca",
-  description:
-    "Centre dentaire du Dr. Omaima Lahrach à Casablanca : prévention, soins, implants, orthodontie et esthétique du sourire. Appelez le 07 68 24 97 25.",
+  metadataBase: new URL(siteUrl),
+  title: { default: title, template: "%s | Dr. Omaima Lahrach, Settat" },
+  description,
+  openGraph: {
+    type: "website",
+    locale: "fr_MA",
+    siteName: "Centre dentaire Dr. Omaima Lahrach",
+    title,
+    description,
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  name: "Centre dentaire Dr Omaima Lahrach",
+  url: siteUrl,
+  image: `${siteUrl}/images/docteure.webp`,
+  logo: `${siteUrl}/icon-512.png`,
+  telephone: "+212768249725",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: clinic.address,
+    addressLocality: clinic.city,
+    addressCountry: "MA",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: clinic.geo.lat,
+    longitude: clinic.geo.lng,
+  },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    opens: "09:00",
+    closes: "16:30",
+  },
+  sameAs: [clinic.instagram, googleReviews.url],
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0C81E4",
+  themeColor: "#0c0c0c",
 };
 
 export default function RootLayout({
@@ -31,6 +73,12 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <Navbar />
         <main>{children}</main>
         <Footer />

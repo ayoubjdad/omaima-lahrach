@@ -8,9 +8,9 @@ export default function SmileArc({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id="arcStroke" x1="60" y1="30" x2="460" y2="30" gradientUnits="userSpaceOnUse">
-          <stop stopColor="var(--color-sky)" />
-          <stop offset="0.5" stopColor="var(--color-cyan)" />
-          <stop offset="1" stopColor="var(--color-mint)" />
+          <stop stopColor="var(--color-ink)" />
+          <stop offset="0.5" stopColor="var(--color-steel)" />
+          <stop offset="1" stopColor="var(--color-silver)" />
         </linearGradient>
         <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="3" result="blur" />
@@ -50,8 +50,8 @@ export default function SmileArc({ className = "" }: { className?: string }) {
               width={18}
               height={26}
               rx={8}
-              fill={isAccent ? "var(--color-mint)" : "#ffffff"}
-              stroke={isAccent ? "var(--color-cyan)" : "var(--color-line)"}
+              fill={isAccent ? "var(--color-silver)" : "#ffffff"}
+              stroke={isAccent ? "var(--color-steel)" : "var(--color-line)"}
               strokeWidth="1.4"
               className="smile-tooth"
               style={{ animationDelay: `${0.35 + i * 0.05}s` }}

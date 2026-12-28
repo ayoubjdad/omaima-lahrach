@@ -29,19 +29,8 @@ export default function ContactForm() {
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
-          className="focus-ring w-full rounded-2xl border border-line/80 bg-porcelain/60 px-4 py-3 text-sm text-ink transition-colors placeholder:text-ink/30 focus:border-pine/40 focus:bg-white"
+          className="focus-ring w-full rounded-2xl border border-line/80 bg-paper/60 px-4 py-3 text-sm text-ink transition-colors placeholder:text-ink/30 focus:border-graphite/40 focus:bg-white"
           placeholder="Votre nom"
-        />
-      </div>
-      <div>
-        <label htmlFor="email" className="mb-1.5 block text-sm text-ink/70">
-          E-mail
-        </label>
-        <input
-          id="email"
-          type="email"
-          className="focus-ring w-full rounded-2xl border border-line/80 bg-porcelain/60 px-4 py-3 text-sm text-ink transition-colors placeholder:text-ink/30 focus:border-pine/40 focus:bg-white"
-          placeholder="vous@exemple.com"
         />
       </div>
       <div>
@@ -54,19 +43,19 @@ export default function ContactForm() {
           onChange={(e) => setMessage(e.target.value)}
           required
           rows={4}
-          className="focus-ring w-full rounded-2xl border border-line/80 bg-porcelain/60 px-4 py-3 text-sm text-ink transition-colors placeholder:text-ink/30 focus:border-pine/40 focus:bg-white"
+          className="focus-ring w-full rounded-2xl border border-line/80 bg-paper/60 px-4 py-3 text-sm text-ink transition-colors placeholder:text-ink/30 focus:border-graphite/40 focus:bg-white"
           placeholder="Décrivez votre demande…"
         />
       </div>
       <button
         type="submit"
-        className="btn-soft focus-ring inline-flex w-full items-center justify-center gap-2 rounded-full bg-pine px-6 py-3.5 text-sm text-porcelain hover:bg-ink sm:w-auto"
+        className="btn-soft focus-ring inline-flex w-full items-center justify-center gap-2 rounded-full bg-graphite px-6 py-3.5 text-sm text-paper hover:bg-ink sm:w-auto"
       >
         <Send size={15} strokeWidth={1.75} />
         Envoyer via WhatsApp
       </button>
       {sent && (
-        <p className="text-sm text-pine">
+        <p className="text-sm text-graphite">
           WhatsApp s&apos;ouvre dans un nouvel onglet avec votre message pré-rempli.
         </p>
       )}

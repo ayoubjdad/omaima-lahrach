@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MessageCircle } from "lucide-react";
-import SmileArc from "@/components/SmileArc";
-import { values, clinic } from "@/lib/data";
+import { CalendarCheck } from "lucide-react";
+import Image from "next/image";
+import { media, values } from "@/lib/data";
 
 export const metadata: Metadata = {
-  title: "Le cabinet — Dr. Omaima Lahrach",
+  title: "Le cabinet",
   description:
-    "Le cabinet dentaire du Dr. Omaima Lahrach à Casablanca : approche, valeurs et environnement de soins.",
+    "Le cabinet dentaire du Dr. Omaima Lahrach à Settat : approche, valeurs et environnement de soins.",
 };
 
 export default function CabinetPage() {
@@ -17,7 +17,7 @@ export default function CabinetPage() {
         <div className="hero-wash pointer-events-none absolute inset-0" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-6 sm:py-20 md:grid-cols-[1fr_0.8fr] md:gap-14 md:py-24">
           <div>
-            <p className="anim-fade-up font-mono text-xs uppercase tracking-[0.16em] text-pine/70">
+            <p className="anim-fade-up font-mono text-xs uppercase tracking-[0.16em] text-graphite/70">
               Le cabinet
             </p>
             <h1 className="anim-fade-up anim-delay-1 mt-4 text-balance font-display text-4xl italic text-ink sm:text-5xl">
@@ -29,7 +29,26 @@ export default function CabinetPage() {
               professionnel et confortable.
             </p>
           </div>
-          <SmileArc className="anim-float-sm w-full text-ink" />
+          <div className="grid grid-cols-2 gap-3">
+            <Image
+              src={media.docteure}
+              alt="Le Dr Omaima Lahrach au cabinet"
+              width={532}
+              height={941}
+              loading="eager"
+              sizes="(min-width: 768px) 240px, 50vw"
+              className="aspect-[3/4] w-full rounded-3xl object-cover"
+            />
+            <Image
+              src={media.instruments}
+              alt="Préparation des instruments au cabinet"
+              width={532}
+              height={942}
+              loading="eager"
+              sizes="(min-width: 768px) 240px, 50vw"
+              className="mt-10 aspect-[3/4] w-full rounded-3xl object-cover"
+            />
+          </div>
         </div>
       </section>
 
@@ -40,7 +59,7 @@ export default function CabinetPage() {
         <div className="mt-5 space-y-5 text-base leading-relaxed text-ink/65">
           <p>
             Bienvenue au cabinet dentaire du Dr. Omaima Lahrach, un espace
-            dédié à la santé et à l&apos;esthétique du sourire à Casablanca.
+            dédié à la santé et à l&apos;esthétique du sourire à Settat.
             Le Dr. Lahrach vous accueille pour vous proposer des soins
             dentaires modernes dans un environnement professionnel et
             confortable.
@@ -48,7 +67,7 @@ export default function CabinetPage() {
           <p>
             Le cabinet propose une large gamme de traitements&nbsp;:
             prévention bucco-dentaire, soins conservateurs, implants
-            dentaires, orthodontie et esthétique du sourire. Chaque patient
+            dentaires, orthodontie et esthétique du visage. Chaque patient
             bénéficie d&apos;une prise en charge personnalisée afin de
             garantir des soins adaptés et durables.
           </p>
@@ -72,9 +91,9 @@ export default function CabinetPage() {
         </div>
       </section>
 
-      <section className="border-y border-line/50 bg-linen/50">
+      <section className="border-y border-line/50 bg-fog/50">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 md:py-24">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-pine/70">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-graphite/70">
             Ce qui guide le cabinet
           </p>
           <div className="mt-10 grid gap-5 sm:grid-cols-2 sm:gap-6">
@@ -99,18 +118,16 @@ export default function CabinetPage() {
           Prête à vous accueillir pour votre prochaine consultation
         </h2>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-          <a
-            href={clinic.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full bg-pine px-6 py-3.5 text-sm text-porcelain hover:bg-ink"
+          <Link
+            href="/rendez-vous"
+            className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full bg-graphite px-6 py-3.5 text-sm text-paper hover:bg-ink"
           >
-            <MessageCircle size={16} strokeWidth={1.75} />
+            <CalendarCheck size={16} strokeWidth={1.75} />
             Prendre rendez-vous
-          </a>
+          </Link>
           <Link
             href="/contact"
-            className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full border border-line/90 bg-white/50 px-6 py-3.5 text-sm text-ink/80 hover:border-pine hover:text-pine"
+            className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full border border-line/90 bg-white/50 px-6 py-3.5 text-sm text-ink/80 hover:border-graphite hover:text-graphite"
           >
             Voir les coordonnées
           </Link>
