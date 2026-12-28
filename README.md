@@ -3,9 +3,9 @@
 Next.js 16, React 19, Tailwind 4. Hébergement prévu : Netlify (`netlify.toml`).
 
 ```bash
-npm install
-npm run dev      # http://localhost:3000
-npm run build    # version de production
+pnpm install
+pnpm dev      # http://localhost:3000
+pnpm build    # version de production
 ```
 
 ## Mise en ligne

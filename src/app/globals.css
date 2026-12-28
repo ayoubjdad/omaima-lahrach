@@ -79,7 +79,7 @@ body {
   border-radius: 999px;
 }
 
-/* —— Soft motion —— */
+/* Animations */
 @keyframes fade-up {
   from {
     opacity: 0;

@@ -166,7 +166,7 @@ export const services: Service[] = [
     short:
       "Détection précoce et soin des caries pour stopper leur évolution et préserver la dent naturelle.",
     description:
-      "Une carie non traitée progresse silencieusement jusqu'à atteindre la pulpe dentaire. Le Dr. Lahrach réalise un diagnostic précis — à l'œil et, si nécessaire, par imagerie numérique — avant de nettoyer et d'obturer la dent avec des matériaux composites de teinte naturelle, pour un résultat à la fois solide et esthétique.",
+      "Une carie non traitée progresse silencieusement jusqu'à atteindre la pulpe dentaire. Le Dr. Lahrach réalise un diagnostic précis, à l'œil et, si nécessaire, par imagerie numérique, avant de nettoyer et d'obturer la dent avec des matériaux composites de teinte naturelle, pour un résultat à la fois solide et esthétique.",
     points: [
       "Diagnostic par imagerie dentaire numérique",
       "Obturations composites de teinte naturelle",
@@ -281,7 +281,7 @@ export const services: Service[] = [
     short:
       "Recouvrir une dent fragilisée pour lui rendre sa solidité, sa forme et sa teinte.",
     description:
-      "Quand une dent est trop abîmée pour un simple composite — grosse carie, fracture, dent dévitalisée — la couronne la recouvre entièrement et la protège. Elle est fabriquée sur mesure, dans la teinte des dents voisines.",
+      "Quand une dent est trop abîmée pour un simple composite (grosse carie, fracture, dent dévitalisée), la couronne la recouvre entièrement et la protège. Elle est fabriquée sur mesure, dans la teinte des dents voisines.",
     points: [
       "Protection des dents fragilisées ou dévitalisées",
       "Fabrication sur mesure",
@@ -350,7 +350,7 @@ export const services: Service[] = [
     short:
       "Aligner les dents avec des gouttières transparentes amovibles, quasiment invisibles au quotidien.",
     description:
-      "Invisalign propose une série de gouttières transparentes sur-mesure, à changer régulièrement, qui déplacent progressivement les dents vers leur position idéale — sans bagues ni fils métalliques, pour un traitement discret et confortable.",
+      "Invisalign propose une série de gouttières transparentes sur-mesure, à changer régulièrement, qui déplacent progressivement les dents vers leur position idéale, sans bagues ni fils métalliques, pour un traitement discret et confortable.",
     points: [
       "Gouttières transparentes sur-mesure",
       "Traitement discret, amovible au quotidien",

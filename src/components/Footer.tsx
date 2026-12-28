@@ -17,7 +17,7 @@ export default function Footer() {
             className="h-32 w-auto"
           />
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-paper/70">
-            {clinic.clinicName} du {clinic.doctorName} — prévention, soins,
+            {clinic.clinicName} du {clinic.doctorName} : prévention, soins,
             implants, orthodontie et esthétique du visage à Settat.
           </p>
           <a
@@ -98,7 +98,7 @@ export default function Footer() {
 
       <div className="border-t border-paper/10 px-5 py-6 sm:px-6">
         <p className="mx-auto max-w-6xl text-center font-mono text-[11px] text-paper/65">
-          © {new Date().getFullYear()} {clinic.clinicName} — {clinic.doctorName}
+          © {new Date().getFullYear()} {clinic.clinicName}, {clinic.doctorName}
           {" · "}
           <Link href="/confidentialite" className="underline underline-offset-2 hover:text-paper">
             Confidentialité

@@ -48,7 +48,6 @@ const doors: {
 export default function Home() {
   return (
     <>
-      {/* 1. La docteure au cabinet + choix Dentaire / Esthétique */}
       <section className="bg-noir text-paper">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-10 pt-10 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14 md:pb-14 md:pt-14">
           <div className="flex flex-col justify-center">
@@ -137,7 +136,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. Vidéo du cabinet */}
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-6 sm:py-20 md:grid-cols-[minmax(0,420px)_minmax(0,1fr)] md:gap-10 lg:gap-16 md:py-28">
         <VideoPresentation />
         <div>
@@ -157,7 +155,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Description des actes */}
       <section className="bg-fog">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 md:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
@@ -200,12 +197,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. Adresse, localisation, rendez-vous */}
       <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 md:py-28">
         <Location />
       </section>
 
-      {/* 5. Services */}
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 md:py-28">
           <h2 className="font-display text-3xl text-ink sm:text-4xl">
@@ -224,7 +219,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. Avis */}
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl space-y-14 px-5 py-16 sm:px-6 sm:py-20 md:py-28">
           <Reviews />
