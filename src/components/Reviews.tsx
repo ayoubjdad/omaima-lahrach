@@ -5,7 +5,7 @@ function Stars({ size }: { size: number }) {
   return (
     <span className="flex gap-1" role="img" aria-label="5 étoiles sur 5">
       {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} size={size} className="fill-ink text-ink" strokeWidth={0} />
+        <Star key={i} size={size} className="fill-cyan text-cyan" strokeWidth={0} />
       ))}
     </span>
   );
@@ -25,7 +25,7 @@ export default function Reviews() {
             </span>
             <div>
               <Stars size={18} />
-              <p className="mt-1.5 text-sm text-ink/70">
+              <p className="mt-1.5 text-sm text-ink/80">
                 {googleReviews.count} avis Google, {googleReviews.checkedOn}
               </p>
             </div>
@@ -35,7 +35,7 @@ export default function Reviews() {
           href={googleReviews.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3.5 text-sm text-ink hover:bg-noir hover:text-paper"
+          className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3.5 text-sm text-ink hover:bg-navy hover:text-porcelain"
         >
           Voir tous les avis sur Google
           <ArrowUpRight size={16} strokeWidth={1.75} />
@@ -46,14 +46,14 @@ export default function Reviews() {
         {reviews.map((r) => (
           <li
             key={r.name}
-            className="mb-5 break-inside-avoid rounded-3xl bg-fog p-6 sm:p-7"
+            className="mb-5 break-inside-avoid rounded-3xl bg-linen p-6 sm:p-7"
           >
             <Stars size={14} />
             <blockquote className="mt-4 text-base leading-relaxed text-ink/85">
               {r.text}
             </blockquote>
             <p className="mt-5 text-sm font-medium text-ink">{r.name}</p>
-            <p className="text-sm text-ink/65">{r.date}</p>
+            <p className="text-sm text-ink/80">{r.date}</p>
           </li>
         ))}
       </ul>

@@ -8,7 +8,7 @@ export default function InstagramBanner() {
       href={clinic.instagram}
       target="_blank"
       rel="noopener noreferrer"
-      className="card-soft group flex items-center justify-between gap-6 rounded-3xl border border-line p-6 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:p-8"
+      className="card-soft group flex items-center justify-between gap-6 rounded-3xl border border-line bg-white p-6 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink sm:p-8"
     >
       <span className="flex items-center gap-4">
         <InstagramIcon size={28} />

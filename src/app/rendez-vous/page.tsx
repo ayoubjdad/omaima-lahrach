@@ -17,20 +17,20 @@ export default function RendezVousPage() {
         <h1 className="text-balance font-display text-4xl text-ink sm:text-5xl">
           Prendre rendez-vous
         </h1>
-        <p className="mt-5 max-w-sm text-base leading-relaxed text-ink/70">
+        <p className="mt-5 max-w-sm text-base leading-relaxed text-ink/80">
           Choisissez le jour et l&apos;heure qui vous arrangent. Pour une
           urgence, appelez directement le cabinet.
         </p>
         <a
           href={clinic.phoneHref}
-          className="btn-soft focus-ring mt-6 inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3.5 text-sm text-ink hover:bg-noir hover:text-paper"
+          className="btn-soft focus-ring mt-6 inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3.5 text-sm text-ink hover:bg-navy hover:text-porcelain"
         >
           <Phone size={16} strokeWidth={1.75} />
           {clinic.phone}
         </a>
       </div>
-      <div className="rounded-3xl border border-line p-6 sm:p-9">
-        <Suspense fallback={<p className="text-ink/70">Chargement du formulaire…</p>}>
+      <div className="rounded-3xl border border-line bg-white p-6 sm:p-9">
+        <Suspense fallback={<p className="text-ink/80">Chargement du formulaire…</p>}>
           <BookingForm />
         </Suspense>
       </div>

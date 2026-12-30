@@ -32,10 +32,10 @@ export default function ConfidentialitePage() {
       {blocks.map((b) => (
         <div key={b.title} className="mt-10">
           <h2 className="font-display text-2xl text-ink">{b.title}</h2>
-          <p className="mt-3 text-base leading-relaxed text-ink/75">{b.text}</p>
+          <p className="mt-3 text-base leading-relaxed text-ink/80">{b.text}</p>
         </div>
       ))}
-      <p className="mt-12 text-base text-ink/75">
+      <p className="mt-12 text-base text-ink/80">
         Une question ? Appelez le cabinet au{" "}
         <a href={clinic.phoneHref} className="text-ink underline underline-offset-2">
           {clinic.phone}

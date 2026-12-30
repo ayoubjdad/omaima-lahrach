@@ -21,7 +21,7 @@ export default function CategoryPage({ category }: { category: Category }) {
   return (
     <>
       <section
-        className={isEsthetique ? "bg-beige text-ink" : "bg-noir text-paper"}
+        className={isEsthetique ? "bg-rose text-ink" : "band-dentaire text-porcelain"}
       >
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 sm:px-6 sm:py-16 md:grid-cols-[1fr_1fr] md:gap-14 md:py-20">
           <div>
@@ -36,8 +36,8 @@ export default function CategoryPage({ category }: { category: Category }) {
               href={`/rendez-vous?type=${category}`}
               className={`btn-soft focus-ring mt-8 inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm ${
                 isEsthetique
-                  ? "bg-noir text-paper hover:bg-graphite"
-                  : "bg-paper text-ink hover:bg-silver"
+                  ? "bg-navy text-porcelain hover:bg-pine"
+                  : "bg-porcelain text-ink hover:bg-mint"
               }`}
             >
               <CalendarCheck size={16} strokeWidth={1.75} />
@@ -58,7 +58,7 @@ export default function CategoryPage({ category }: { category: Category }) {
         </div>
       </section>
 
-      <section className={isEsthetique ? "bg-beige-light" : undefined}>
+      <section className={isEsthetique ? "bg-rose-light" : undefined}>
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 md:py-24">
           <h2 className="font-display text-3xl text-ink sm:text-4xl">
             Les actes
@@ -77,7 +77,7 @@ export default function CategoryPage({ category }: { category: Category }) {
             <h2 className="font-display text-3xl text-ink sm:text-4xl">
               Avant et après
             </h2>
-            <p className="mt-4 max-w-lg text-base text-ink/70">
+            <p className="mt-4 max-w-lg text-base text-ink/80">
               Des cas traités au cabinet. Les résultats varient d&apos;une
               personne à l&apos;autre.
             </p>

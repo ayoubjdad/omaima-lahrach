@@ -12,8 +12,13 @@ export const clinic = {
   country: "Maroc",
   geo: { lat: 32.9982354, lng: -7.6190752 },
   hours: [
-    { days: "Lundi – Vendredi", time: "09h00 – 16h30" },
-    { days: "Samedi – Dimanche", time: "Fermé" },
+    { days: "Lundi", time: "09h00 – 13h00 / 15h00 – 18h00" },
+    { days: "Mardi", time: "09h00 – 16h30 (continu)" },
+    { days: "Mercredi", time: "09h00 – 13h00 / 15h00 – 18h00" },
+    { days: "Jeudi", time: "09h00 – 16h30 (continu)" },
+    { days: "Vendredi", time: "09h00 – 13h00 / 15h00 – 18h00" },
+    { days: "Samedi", time: "09h30 – 13h00" },
+    { days: "Dimanche", time: "Fermé" },
   ],
   mapEmbed:
     "https://maps.google.com/maps?q=Centre%20dentaire%20dr%20omaima%20lahrach%2C%20Settat&hl=fr&z=17&output=embed",
@@ -22,11 +27,21 @@ export const clinic = {
   instagram: "https://www.instagram.com/centre_dentaire_lahrach_omaima/",
 };
 
-/** Créneaux proposés dans le formulaire (0 = dimanche … 6 = samedi, minutes depuis minuit). */
-export const schedule = {
-  days: [1, 2, 3, 4, 5],
-  open: 9 * 60,
-  close: 16 * 60 + 30,
+const split: [string, string][] = [
+  ["09:00", "13:00"],
+  ["15:00", "18:00"],
+];
+const nonStop: [string, string][] = [["09:00", "16:30"]];
+
+/** Plages d'ouverture (0 = dimanche … 6 = samedi), utilisées par le formulaire. */
+export const openingHours: Record<number, [string, string][]> = {
+  0: [],
+  1: split,
+  2: nonStop,
+  3: split,
+  4: nonStop,
+  5: split,
+  6: [["09:30", "13:00"]],
 };
 
 /** Photos réelles du cabinet et vidéo publiée sur son Instagram. */
@@ -274,25 +289,25 @@ export const services: Service[] = [
     category: "dentaire",
   },
   {
-    slug: "couronnes-dentaires",
-    image: "/images/couronnes.webp",
-    imageAlt: "Couronnes posées sur un moulage en plâtre",
-    name: "Couronnes dentaires",
+    slug: "couronnes-et-bridges",
+    image: "/images/couronnes-bridges.webp",
+    imageAlt: "Couronnes en céramique posées sur un modèle dentaire",
+    name: "Couronnes et bridges",
     short:
-      "Recouvrir une dent fragilisée pour lui rendre sa solidité, sa forme et sa teinte.",
+      "Restaurer une dent très abîmée ou remplacer une ou plusieurs dents manquantes.",
     description:
-      "Quand une dent est trop abîmée pour un simple composite (grosse carie, fracture, dent dévitalisée), la couronne la recouvre entièrement et la protège. Elle est fabriquée sur mesure, dans la teinte des dents voisines.",
+      "Les couronnes et bridges fixes permettent de restaurer les dents très abîmées ou de remplacer une ou plusieurs dents manquantes. Réalisés sur mesure, ils assurent une fonction masticatoire optimale tout en retrouvant un sourire esthétique et harmonieux.",
     points: [
-      "Protection des dents fragilisées ou dévitalisées",
+      "Restauration des dents très abîmées",
+      "Remplacement d'une ou plusieurs dents",
       "Fabrication sur mesure",
       "Teinte accordée aux dents voisines",
-      "Pose sur dent naturelle ou sur implant",
     ],
     steps: [
-      "Examen de la dent et de sa racine",
-      "Préparation de la dent et empreinte",
-      "Couronne provisoire pendant la fabrication",
-      "Essayage, réglage et pose définitive",
+      "Examen clinique et évaluation des dents à restaurer ou remplacer.",
+      "Préparation des dents et prise d'empreintes ou scan numérique.",
+      "Pose de prothèses provisoires pendant la fabrication, si nécessaire.",
+      "Essayage, ajustements et pose définitive.",
     ],
     category: "dentaire",
   },
@@ -300,19 +315,19 @@ export const services: Service[] = [
     slug: "protheses-dentaires",
     image: "/images/protheses.webp",
     imageAlt: "Modèle de mâchoire complète",
-    name: "Prothèses dentaires",
+    name: "Prothèses amovibles",
     short:
-      "Des bridges ou des prothèses amovibles pour remplacer une ou plusieurs dents.",
+      "Des appareils amovibles, partiels ou complets, pour remplacer plusieurs dents.",
     description:
-      "Qu'il s'agisse d'un bridge ou d'une prothèse amovible, chaque solution est conçue sur-mesure pour restaurer la fonction masticatoire et l'esthétique du sourire, avec un confort adapté à chaque patient.",
+      "La prothèse amovible remplace plusieurs dents, ou toute une arcade. Elle est conçue sur mesure pour restaurer la mastication et l'esthétique du sourire, avec un confort adapté à chaque patient.",
     points: [
-      "Prothèses fixes : bridges",
-      "Prothèses amovibles partielles ou complètes",
-      "Empreintes numériques haute précision",
+      "Prothèses partielles ou complètes",
+      "Conception sur mesure",
       "Ajustements pour un confort optimal",
+      "Conseils d'entretien au quotidien",
     ],
     steps: [
-      "Examen et choix entre solution fixe et amovible",
+      "Examen et choix de la prothèse",
       "Prise d'empreinte",
       "Essayage et ajustements",
       "Pose et contrôle du confort",
@@ -346,7 +361,7 @@ export const services: Service[] = [
     slug: "invisalign",
     image: "/images/invisalign.webp",
     imageAlt: "Personne plaçant une gouttière transparente",
-    name: "Invisalign",
+    name: "Gouttières transparentes (Invisalign)",
     short:
       "Aligner les dents avec des gouttières transparentes amovibles, quasiment invisibles au quotidien.",
     description:
@@ -412,8 +427,8 @@ export const services: Service[] = [
     precautions: [
       "Déconseillé pendant la grossesse et l'allaitement",
       "Signalez toute maladie neuromusculaire, allergie ou prise d'anticoagulants",
-      "Effets possibles : petits bleus, maux de tête, paupière qui tombe temporairement",
-      "Appelez les urgences en cas de difficulté à avaler, à parler ou à respirer",
+      "Effets possibles : petits bleus, maux de tête",
+      "En cas de symptôme inhabituel après la séance, contactez sans attendre le cabinet ou les urgences",
     ],
     category: "esthetique",
   },
@@ -495,10 +510,5 @@ export const values = [
     title: "Tarifs transparents",
     description:
       "Un devis clair est présenté avant chaque intervention, sans surprise, avec des explications détaillées sur chaque étape du traitement.",
-  },
-  {
-    title: "Formation continue",
-    description:
-      "Le Dr. Lahrach suit régulièrement des formations en implantologie et en esthétique dentaire pour proposer des soins à jour.",
   },
 ];

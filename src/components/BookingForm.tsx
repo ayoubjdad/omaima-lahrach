@@ -6,7 +6,7 @@ import { MessageCircle } from "lucide-react";
 import {
   categories,
   clinic,
-  schedule,
+  openingHours,
   servicesBy,
   visio,
   type Category,
@@ -15,15 +15,22 @@ import {
 type Mode = "cabinet" | "visio";
 
 const field =
-  "w-full rounded-2xl border border-line bg-paper px-4 py-3 text-base text-ink outline-none transition-colors focus:border-ink focus:ring-1 focus:ring-ink";
+  "w-full rounded-2xl border border-line bg-white px-4 py-3 text-base text-ink outline-none transition-colors focus:border-ink focus:ring-1 focus:ring-ink";
 
-function timeSlots(mode: Mode) {
+const toMinutes = (time: string) => {
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + m;
+};
+
+function timeSlots(day: number, mode: Mode) {
   const step = mode === "visio" ? visio.minutes : 30;
   const slots: string[] = [];
-  for (let min = schedule.open; min + step <= schedule.close; min += step) {
-    slots.push(
-      `${String(Math.floor(min / 60)).padStart(2, "0")}h${String(min % 60).padStart(2, "0")}`
-    );
+  for (const [opens, closes] of openingHours[day]) {
+    for (let min = toMinutes(opens); min + step <= toMinutes(closes); min += step) {
+      slots.push(
+        `${String(Math.floor(min / 60)).padStart(2, "0")}h${String(min % 60).padStart(2, "0")}`
+      );
+    }
   }
   return slots;
 }
@@ -32,12 +39,14 @@ function timeSlots(mode: Mode) {
 function upcomingDays(today: string, mode: Mode) {
   if (!today) return [];
   const [y, m, d] = today.split("-").map(Number);
-  const days: { label: string }[] = [];
+  const days: { label: string; day: number }[] = [];
   for (let i = 1; i <= 28; i++) {
     const date = new Date(y, m - 1, d + i);
     const day = date.getDay();
-    if (!(mode === "visio" ? visio.days : schedule.days).includes(day)) continue;
+    if (openingHours[day].length === 0) continue;
+    if (mode === "visio" && !visio.days.includes(day)) continue;
     days.push({
+      day,
       label: date.toLocaleDateString("fr-FR", {
         weekday: "long",
         day: "numeric",
@@ -61,21 +70,21 @@ function Choice({
   onChange,
   title,
   hint,
-  beige = false,
+  rose = false,
 }: {
   name: string;
   checked: boolean;
   onChange: () => void;
   title: string;
   hint: string;
-  beige?: boolean;
+  rose?: boolean;
 }) {
   return (
     <label
       className={`cursor-pointer rounded-2xl border border-line p-4 transition-colors hover:border-ink ${
-        beige
-          ? "has-checked:border-ink has-checked:bg-beige"
-          : "has-checked:border-noir has-checked:bg-noir has-checked:text-paper"
+        rose
+          ? "has-checked:border-ink has-checked:bg-rose"
+          : "has-checked:border-navy has-checked:bg-navy has-checked:text-porcelain"
       } has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink`}
     >
       <input
@@ -166,7 +175,7 @@ export default function BookingForm() {
             onChange={() => changeCategory("esthetique")}
             title="Esthétique"
             hint="Botox, filler, skinbooster"
-            beige
+            rose
           />
         </div>
       </fieldset>
@@ -183,7 +192,7 @@ export default function BookingForm() {
               onChange={() => changeMode("visio")}
               title={`En ligne, ${visio.minutes} min gratuites`}
               hint={`Vidéo WhatsApp, ${visio.daysLabel}`}
-              beige
+              rose
             />
             <Choice
               name="mode"
@@ -191,14 +200,14 @@ export default function BookingForm() {
               onChange={() => changeMode("cabinet")}
               title="Au cabinet"
               hint="Examen sur place"
-              beige
+              rose
             />
           </div>
         </fieldset>
       )}
 
       <div>
-        <label htmlFor="act" className="mb-1.5 block text-sm text-ink/75">
+        <label htmlFor="act" className="mb-1.5 block text-sm text-ink/80">
           Acte (facultatif)
         </label>
         <select id="act" value={act} onChange={(e) => setAct(e.target.value)} className={field}>
@@ -211,7 +220,7 @@ export default function BookingForm() {
 
       <div className="grid gap-5 sm:grid-cols-[1.6fr_1fr]">
         <div>
-          <label htmlFor="day" className="mb-1.5 block text-sm text-ink/75">
+          <label htmlFor="day" className="mb-1.5 block text-sm text-ink/80">
             Jour souhaité
           </label>
           <select
@@ -231,7 +240,7 @@ export default function BookingForm() {
           </select>
         </div>
         <div>
-          <label htmlFor="time" className="mb-1.5 block text-sm text-ink/75">
+          <label htmlFor="time" className="mb-1.5 block text-sm text-ink/80">
             Heure
           </label>
           <select
@@ -240,17 +249,17 @@ export default function BookingForm() {
             disabled={!selected}
             value={time}
             onChange={(e) => setTime(e.target.value)}
-            className={`${field} disabled:bg-fog disabled:text-ink/60`}
+            className={`${field} disabled:bg-linen disabled:text-ink/80`}
           >
             <option value="">{selected ? "Choisir" : "Jour d'abord"}</option>
-            {selected && timeSlots(mode).map((t) => <option key={t}>{t}</option>)}
+            {selected && timeSlots(selected.day, mode).map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm text-ink/75">
+          <label htmlFor="name" className="mb-1.5 block text-sm text-ink/80">
             Nom complet
           </label>
           <input
@@ -263,7 +272,7 @@ export default function BookingForm() {
           />
         </div>
         <div>
-          <label htmlFor="phone" className="mb-1.5 block text-sm text-ink/75">
+          <label htmlFor="phone" className="mb-1.5 block text-sm text-ink/80">
             Téléphone (WhatsApp)
           </label>
           <input
@@ -281,7 +290,7 @@ export default function BookingForm() {
       </div>
 
       <div>
-        <label htmlFor="note" className="mb-1.5 block text-sm text-ink/75">
+        <label htmlFor="note" className="mb-1.5 block text-sm text-ink/80">
           Précisions (facultatif)
         </label>
         <textarea
@@ -296,12 +305,12 @@ export default function BookingForm() {
       <div>
         <button
           type="submit"
-          className="btn-soft focus-ring inline-flex w-full items-center justify-center gap-2 rounded-full bg-noir px-7 py-4 text-base text-paper hover:bg-graphite sm:w-auto"
+          className="btn-soft focus-ring inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-7 py-4 text-base text-porcelain hover:bg-pine sm:w-auto"
         >
           <MessageCircle size={17} strokeWidth={1.75} />
           Envoyer ma demande
         </button>
-        <p className="mt-3 text-sm text-ink/70" role="status">
+        <p className="mt-3 text-sm text-ink/80" role="status">
           {link ? (
             <>
               WhatsApp s&apos;ouvre avec votre demande : appuyez sur envoyer pour la

@@ -7,7 +7,7 @@ import "@fontsource/inter/600.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./globals.css";
-import { clinic, googleReviews } from "@/lib/data";
+import { clinic, googleReviews, openingHours } from "@/lib/data";
 import { siteUrl } from "@/lib/site";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -31,6 +31,16 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
+const dayNames = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Dentist",
@@ -50,19 +60,22 @@ const jsonLd = {
     latitude: clinic.geo.lat,
     longitude: clinic.geo.lng,
   },
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "09:00",
-    closes: "16:30",
-  },
+  openingHoursSpecification: Object.entries(openingHours).flatMap(
+    ([day, ranges]) =>
+      ranges.map(([opens, closes]) => ({
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: dayNames[Number(day)],
+        opens,
+        closes,
+      }))
+  ),
   sameAs: [clinic.instagram, googleReviews.url],
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0c0c0c",
+  themeColor: "#0c4e8c",
 };
 
 export default function RootLayout({

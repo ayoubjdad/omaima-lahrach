@@ -4,7 +4,7 @@ import { visio } from "@/lib/data";
 
 export default function VisioBanner() {
   return (
-    <section className="bg-beige-dark text-ink">
+    <section className="bg-rose-dark text-ink">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-14 sm:px-6 sm:py-16 md:flex-row md:items-center">
         <div>
           <h2 className="max-w-xl text-balance font-display text-2xl sm:text-3xl">
@@ -18,7 +18,7 @@ export default function VisioBanner() {
         </div>
         <Link
           href="/rendez-vous?type=esthetique"
-          className="btn-soft focus-ring inline-flex shrink-0 items-center gap-2 rounded-full bg-noir px-7 py-3.5 text-sm text-paper hover:bg-graphite"
+          className="btn-soft focus-ring inline-flex shrink-0 items-center gap-2 rounded-full bg-navy px-7 py-3.5 text-sm text-porcelain hover:bg-pine"
         >
           <Video size={16} strokeWidth={1.75} />
           Réserver ma visio

@@ -12,9 +12,10 @@ export default function ServiceCard({
 }) {
   return (
     <Link
+      id={service.slug}
       href={`/soins/${service.slug}`}
-      className={`card-soft anim-fade-up group flex flex-col overflow-hidden rounded-3xl border bg-paper focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
-        service.category === "esthetique" ? "border-beige-dark" : "border-line"
+      className={`card-soft anim-fade-up scroll-mt-32 group flex flex-col overflow-hidden rounded-3xl border bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${
+        service.category === "esthetique" ? "border-rose-dark" : "border-line"
       }`}
       style={{ animationDelay: `${0.08 + index * 0.06}s` }}
     >
@@ -33,10 +34,10 @@ export default function ServiceCard({
           <ArrowUpRight
             size={18}
             strokeWidth={1.75}
-            className="mt-1 shrink-0 text-ink/60 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="mt-1 shrink-0 text-ink/80 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           />
         </div>
-        <p className="mt-3 text-sm leading-relaxed text-ink/70">
+        <p className="mt-3 text-sm leading-relaxed text-ink/80">
           {service.short}
         </p>
       </div>

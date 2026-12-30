@@ -21,7 +21,7 @@ const featured = [
   "orthodontie",
   "blanchiment-dentaire",
   "facettes-dentaires",
-  "couronnes-dentaires",
+  "couronnes-et-bridges",
   "detartrage-et-prevention",
 ].flatMap((slug) => servicesBy("dentaire").filter((s) => s.slug === slug));
 
@@ -35,40 +35,41 @@ const doors: {
     category: "dentaire",
     note: "Soins, implants, bagues, enfants",
     image: "/images/orthodontie.webp",
-    style: "bg-noir text-paper",
+    style: "band-dentaire text-porcelain",
   },
   {
     category: "esthetique",
     note: "Botox, filler, skinbooster",
-    image: "/images/skinbooster.webp",
-    style: "bg-beige text-ink",
+    image: "/images/esthetique.webp",
+    style: "bg-rose text-ink",
   },
 ];
 
 export default function Home() {
   return (
     <>
-      <section className="bg-noir text-paper">
+      <section className="relative overflow-hidden text-ink">
+        <div className="hero-wash pointer-events-none absolute inset-0 -z-10" />
         <div className="mx-auto grid max-w-6xl gap-10 px-5 pb-10 pt-10 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-14 md:pb-14 md:pt-14">
           <div className="flex flex-col justify-center">
             <h1 className="anim-fade-up text-balance font-display text-[2.6rem] leading-[1.06] sm:text-6xl">
               {clinic.doctorName}
             </h1>
-            <p className="anim-fade-up anim-delay-1 mt-5 max-w-md text-lg leading-relaxed text-paper/85">
+            <p className="anim-fade-up anim-delay-1 mt-5 max-w-md text-lg leading-relaxed text-ink/85">
               {clinic.clinicName} à {clinic.city}. Des soins expliqués, à votre
               rythme.
             </p>
             <div className="anim-fade-up anim-delay-2 mt-8 flex flex-wrap gap-3">
               <Link
                 href="/rendez-vous"
-                className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full bg-paper px-7 py-4 text-sm text-ink hover:bg-beige"
+                className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full bg-navy px-7 py-4 text-sm text-white hover:bg-pine"
               >
                 <CalendarCheck size={16} strokeWidth={1.75} />
                 Prendre rendez-vous
               </Link>
               <a
                 href={clinic.phoneHref}
-                className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full border border-paper/40 px-7 py-4 text-sm hover:border-paper"
+                className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full border border-ink/35 px-7 py-4 text-sm hover:border-ink"
               >
                 <Phone size={16} strokeWidth={1.75} />
                 {clinic.phone}
@@ -78,11 +79,11 @@ export default function Home() {
               href={googleReviews.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="anim-fade-up anim-delay-3 focus-ring mt-9 inline-flex items-center gap-2.5 self-start text-sm text-paper/85 hover:text-paper"
+              className="anim-fade-up anim-delay-3 focus-ring mt-9 inline-flex items-center gap-2.5 self-start text-sm text-ink/85 hover:text-pine"
             >
               <Star
                 size={16}
-                className="fill-beige text-beige"
+                className="fill-cyan text-cyan"
                 strokeWidth={0}
               />
               {googleReviews.rating} sur Google, {googleReviews.count} avis
@@ -105,7 +106,7 @@ export default function Home() {
             <Link
               key={d.category}
               href={`/${d.category}`}
-              className={`group overflow-hidden rounded-3xl border border-paper/15 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper ${d.style}`}
+              className={`group overflow-hidden rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink ${d.style}`}
             >
               <span className="relative block aspect-[2/1] overflow-hidden">
                 <Image
@@ -142,7 +143,7 @@ export default function Home() {
           <h2 className="text-balance font-display text-3xl text-ink sm:text-4xl lg:text-5xl">
             Faites connaissance avant de venir
           </h2>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/75">
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/80">
             Un cabinet moderne et lumineux, au centre de Settat. Le{" "}
             {clinic.doctorName} écoute, explique, puis soigne à votre rythme.
           </p>
@@ -155,7 +156,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-fog">
+      <section className="bg-linen">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 md:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-3xl text-ink sm:text-4xl">
@@ -176,7 +177,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-beige-light">
+      <section className="bg-rose-light">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 md:py-24">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <h2 className="font-display text-3xl text-ink sm:text-4xl">
@@ -210,7 +211,7 @@ export default function Home() {
             {practical.map((p) => (
               <div key={p.title}>
                 <dt className="font-display text-xl text-ink">{p.title}</dt>
-                <dd className="mt-2 max-w-sm text-base leading-relaxed text-ink/70">
+                <dd className="mt-2 max-w-sm text-base leading-relaxed text-ink/80">
                   {p.description}
                 </dd>
               </div>

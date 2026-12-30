@@ -14,6 +14,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async redirects() {
+    return [
+      {
+        source: "/soins/couronnes-dentaires",
+        destination: "/soins/couronnes-et-bridges",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     // Keep builds rooted here (avoids a parent-folder lockfile)
     root: process.cwd(),

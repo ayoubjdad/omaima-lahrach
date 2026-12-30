@@ -17,13 +17,13 @@ export default function CabinetPage() {
         <div className="hero-wash pointer-events-none absolute inset-0" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-6 sm:py-20 md:grid-cols-[1fr_0.8fr] md:gap-14 md:py-24">
           <div>
-            <p className="anim-fade-up font-mono text-xs uppercase tracking-[0.16em] text-graphite/70">
+            <p className="anim-fade-up font-mono text-xs uppercase tracking-[0.16em] text-pine/70">
               Le cabinet
             </p>
             <h1 className="anim-fade-up anim-delay-1 mt-4 text-balance font-display text-4xl italic text-ink sm:text-5xl">
               Un cabinet dédié à votre santé bucco-dentaire
             </h1>
-            <p className="anim-fade-up anim-delay-2 mt-6 max-w-lg text-balance text-base leading-relaxed text-ink/65">
+            <p className="anim-fade-up anim-delay-2 mt-6 max-w-lg text-balance text-base leading-relaxed text-ink/80">
               Le Dr. Omaima Lahrach met son expertise au service de votre
               sourire, avec des soins modernes dans un environnement
               professionnel et confortable.
@@ -56,12 +56,12 @@ export default function CabinetPage() {
         <h2 className="font-display text-2xl italic text-ink">
           Bienvenue au cabinet
         </h2>
-        <div className="mt-5 space-y-5 text-base leading-relaxed text-ink/65">
+        <div className="mt-5 space-y-5 text-base leading-relaxed text-ink/80">
           <p>
             Bienvenue au cabinet dentaire du Dr. Omaima Lahrach, un espace
-            dédié à la santé et à l&apos;esthétique du sourire à Settat.
+            dédié à la santé dentaire et à l&apos;esthétique du visage, à Settat.
             Le Dr. Lahrach vous accueille pour vous proposer des soins
-            dentaires modernes dans un environnement professionnel et
+            modernes dans un environnement professionnel et
             confortable.
           </p>
           <p>
@@ -76,7 +76,7 @@ export default function CabinetPage() {
         <h2 className="mt-14 font-display text-2xl italic text-ink">
           Notre approche
         </h2>
-        <div className="mt-5 space-y-5 text-base leading-relaxed text-ink/65">
+        <div className="mt-5 space-y-5 text-base leading-relaxed text-ink/80">
           <p>
             Chaque patient mérite un sourire sain et harmonieux. C&apos;est
             pourquoi le cabinet met l&apos;accent sur la prévention, le
@@ -91,12 +91,12 @@ export default function CabinetPage() {
         </div>
       </section>
 
-      <section className="border-y border-line/50 bg-fog/50">
+      <section className="border-y border-line/50 bg-linen/50">
         <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20 md:py-24">
-          <p className="font-mono text-xs uppercase tracking-[0.16em] text-graphite/70">
+          <p className="font-mono text-xs uppercase tracking-[0.16em] text-pine/70">
             Ce qui guide le cabinet
           </p>
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 sm:gap-6">
+          <div className="mt-10 grid gap-5 sm:gap-6 md:grid-cols-3">
             {values.map((v, i) => (
               <div
                 key={v.title}
@@ -104,7 +104,7 @@ export default function CabinetPage() {
                 style={{ animationDelay: `${0.08 + i * 0.07}s` }}
               >
                 <h3 className="font-display text-lg text-ink">{v.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/60">
+                <p className="mt-2 text-sm leading-relaxed text-ink/80">
                   {v.description}
                 </p>
               </div>
@@ -120,14 +120,14 @@ export default function CabinetPage() {
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <Link
             href="/rendez-vous"
-            className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full bg-graphite px-6 py-3.5 text-sm text-paper hover:bg-ink"
+            className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full bg-pine px-6 py-3.5 text-sm text-porcelain hover:bg-ink"
           >
             <CalendarCheck size={16} strokeWidth={1.75} />
             Prendre rendez-vous
           </Link>
           <Link
             href="/contact"
-            className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full border border-line/90 bg-white/50 px-6 py-3.5 text-sm text-ink/80 hover:border-graphite hover:text-graphite"
+            className="btn-soft focus-ring inline-flex items-center gap-2 rounded-full border border-line/90 bg-white/50 px-6 py-3.5 text-sm text-ink/80 hover:border-pine hover:text-pine"
           >
             Voir les coordonnées
           </Link>

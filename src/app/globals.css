@@ -1,40 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  /* Thème du cabinet : noir / blanc / gris, beige pour l'Esthétique */
-  --color-paper: #ffffff;
-  --color-fog: #f2f2f2;
-  --color-ink: #111111;
-  --color-graphite: #2b2b2b;
-  --color-steel: #6b6b6b;
-  --color-silver: #d6d6d6;
-  --color-line: #dcdcdc;
-  --color-noir: #0c0c0c;
-  --color-beige: #e8dccb;
-  --color-beige-light: #f6f0e7;
-  --color-beige-dark: #d6c4aa;
+  /* Bleu, cyan et menthe pour le cabinet, rose poudré pour l'Esthétique */
+  --color-porcelain: #f5fafc;
+  --color-linen: #e8f4f8;
+  --color-ink: #0c4e8c;
+  --color-pine: #0a6fc6;
+  --color-cyan: #11c4d4;
+  --color-mint: #4fe7af;
+  --color-line: #c5dde8;
+  --color-navy: #0c4e8c;
+  --color-rose: #f6e3e0;
+  --color-rose-light: #fdf6f5;
+  --color-rose-dark: #f1d8d4;
 
   --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-soft: 0 18px 50px -28px rgba(0, 0, 0, 0.28);
-  --shadow-lift: 0 28px 60px -30px rgba(0, 0, 0, 0.35);
+  --shadow-soft: 0 18px 50px -28px rgba(12, 78, 140, 0.28);
+  --shadow-lift: 0 28px 60px -30px rgba(12, 78, 140, 0.35);
 }
 
 @theme inline {
-  --color-paper: var(--color-paper);
-  --color-fog: var(--color-fog);
+  --color-porcelain: var(--color-porcelain);
+  --color-linen: var(--color-linen);
   --color-ink: var(--color-ink);
-  --color-graphite: var(--color-graphite);
-  --color-steel: var(--color-steel);
-  --color-silver: var(--color-silver);
+  --color-pine: var(--color-pine);
+  --color-cyan: var(--color-cyan);
+  --color-mint: var(--color-mint);
   --color-line: var(--color-line);
-  --color-noir: var(--color-noir);
-  --color-beige: var(--color-beige);
-  --color-beige-light: var(--color-beige-light);
-  --color-beige-dark: var(--color-beige-dark);
+  --color-navy: var(--color-navy);
+  --color-rose: var(--color-rose);
+  --color-rose-light: var(--color-rose-light);
+  --color-rose-dark: var(--color-rose-dark);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);
@@ -45,14 +45,14 @@
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-porcelain);
   color: var(--color-ink);
   font-family: var(--font-body);
 }
 
 ::selection {
-  background: #d6d6d6;
-  color: var(--color-noir);
+  background: rgba(79, 231, 175, 0.45);
+  color: var(--color-navy);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -74,7 +74,7 @@ body {
   outline: none;
 }
 .focus-ring:focus-visible {
-  outline: 2px solid var(--color-steel);
+  outline: 2px solid var(--color-pine);
   outline-offset: 3px;
   border-radius: 999px;
 }
@@ -167,10 +167,10 @@ body {
 @keyframes pulse-soft {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.35);
+    box-shadow: 0 0 0 0 rgba(12, 78, 140, 0.35);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+    box-shadow: 0 0 0 10px rgba(12, 78, 140, 0);
   }
 }
 
@@ -219,11 +219,13 @@ body {
 }
 
 .hero-wash {
-  background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.04));
+  background:
+    radial-gradient(55% 80% at 100% 0%, rgba(17, 196, 212, 0.2), transparent 65%),
+    radial-gradient(45% 70% at 0% 0%, rgba(79, 231, 175, 0.16), transparent 65%);
 }
 
 .cta-gradient {
-  background: var(--color-noir);
+  background: var(--color-navy);
 }
 
 .btn-soft {
@@ -252,7 +254,7 @@ body {
 .card-soft:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-lift);
-  border-color: rgba(0, 0, 0, 0.28);
+  border-color: rgba(12, 78, 140, 0.28);
 }
 
 .smile-arc-path {
@@ -270,4 +272,10 @@ body {
   .anim-float {
     animation: soft-float-sm 5s ease-in-out infinite;
   }
+}
+
+.band-dentaire {
+  background:
+    radial-gradient(60% 120% at 100% 0%, rgba(17, 196, 212, 0.45), transparent 60%),
+    linear-gradient(120deg, var(--color-navy), #0a63ad);
 }

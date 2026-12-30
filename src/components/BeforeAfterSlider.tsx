@@ -9,7 +9,7 @@ export default function BeforeAfterSlider({ item }: { item: BeforeAfter }) {
 
   return (
     <figure>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-beige-light focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-ink">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-rose-light focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-ink">
         <>
           <Image
             src={item.after}
@@ -27,11 +27,11 @@ export default function BeforeAfterSlider({ item }: { item: BeforeAfter }) {
             style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}
           />
           <div
-            className="pointer-events-none absolute inset-y-0 w-0.5 bg-paper"
+            className="pointer-events-none absolute inset-y-0 w-0.5 bg-porcelain"
             style={{ left: `${pos}%` }}
             aria-hidden
           >
-            <span className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper bg-noir" />
+            <span className="absolute left-1/2 top-1/2 h-10 w-10 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-porcelain bg-navy" />
           </div>
           <input
             type="range"
@@ -43,10 +43,10 @@ export default function BeforeAfterSlider({ item }: { item: BeforeAfter }) {
             className="absolute inset-0 h-full w-full cursor-ew-resize touch-pan-y opacity-0"
           />
         </>
-        <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-noir px-3 py-1 text-xs text-paper">
+        <span className="pointer-events-none absolute left-4 top-4 rounded-full bg-navy px-3 py-1 text-xs text-porcelain">
           Avant
         </span>
-        <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-paper px-3 py-1 text-xs text-ink">
+        <span className="pointer-events-none absolute right-4 top-4 rounded-full bg-porcelain px-3 py-1 text-xs text-ink">
           Après
         </span>
       </div>
